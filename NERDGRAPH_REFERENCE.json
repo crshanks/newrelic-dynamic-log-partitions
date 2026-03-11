@@ -1,0 +1,23 @@
+{
+  "mutations": {
+    "CreateMacro": {
+      "documentation": "Used to create the initial macro via Terraform nerdgraph_graphql resource",
+      "query": "mutation CreateMacro($name: String!, $expression: String!, $numParameters: Int, $orgId: ID!) { entityManagementCreateNrqlMacro(nrqlMacroEntity: {expression: $expression, name: $name, numParameters: $numParameters, scope: {type: ORGANIZATION, id: $orgId}}) { entity { id name expression } } }",
+      "variables_schema": {
+        "name": "String!",
+        "expression": "String!",
+        "numParameters": "Int (Use null for non-parameterized)",
+        "orgId": "ID!"
+      }
+    },
+    "UpdateMacro": {
+      "documentation": "Used for the Workflow Webhook payload to update the macro dynamically",
+      "query": "mutation UpdateMacro($expression: String!, $numParameters: Int, $macroId: ID!) { entityManagementUpdateNrqlMacro(id: $macroId, nrqlMacroEntity: {expression: $expression, numParameters: $numParameters}) { entity { id expression } } }",
+      "variables_schema": {
+        "expression": "String!",
+        "numParameters": "Int",
+        "macroId": "ID!"
+      }
+    }
+  }
+}
